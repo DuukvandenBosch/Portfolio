@@ -14,8 +14,8 @@ function decorate(projects: Project[]): Project[] {
       return project.private || !hasCuration || Boolean(rule && rule.include !== false)
     })
     .sort((a, b) => {
-      const aOrder = a.url ? publicProjectCuration[a.url]?.order ?? Number.MAX_SAFE_INTEGER : Number.MAX_SAFE_INTEGER
-      const bOrder = b.url ? publicProjectCuration[b.url]?.order ?? Number.MAX_SAFE_INTEGER : Number.MAX_SAFE_INTEGER
+      const aOrder = a.url ? (publicProjectCuration[a.url]?.order ?? Number.MAX_SAFE_INTEGER) : Number.MAX_SAFE_INTEGER
+      const bOrder = b.url ? (publicProjectCuration[b.url]?.order ?? Number.MAX_SAFE_INTEGER) : Number.MAX_SAFE_INTEGER
       return aOrder - bOrder || Date.parse(b.updatedAt ?? '') - Date.parse(a.updatedAt ?? '')
     })
 }
@@ -56,8 +56,15 @@ export async function fetchProjects(): Promise<ProjectResult> {
     seen.add(key)
     return true
   })
-  const privateNames = new Set(privateSchoolProjects.map((project) => project.name.toLowerCase().replace(/[^a-z0-9]+/g, '')))
-  const normalized = [...privateSchoolProjects, ...decorate(publicProjectsWithoutDuplicates).filter((project) => !privateNames.has(project.name.toLowerCase().replace(/[^a-z0-9]+/g, '')))]
+  const privateNames = new Set(
+    privateSchoolProjects.map((project) => project.name.toLowerCase().replace(/[^a-z0-9]+/g, '')),
+  )
+  const normalized = [
+    ...privateSchoolProjects,
+    ...decorate(publicProjectsWithoutDuplicates).filter(
+      (project) => !privateNames.has(project.name.toLowerCase().replace(/[^a-z0-9]+/g, '')),
+    ),
+  ]
   if (normalized.length) writeCache(normalized)
   return { projects: normalized, errors, fromCache: false }
 }
