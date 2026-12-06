@@ -55,6 +55,9 @@
                 : 'Public activity will appear here when available'
             }}
           </p>
+          <p v-if="activity.errors.length" class="instrument-note" role="status">
+            Activity note: {{ activity.errors[0] }}
+          </p>
         </div>
         <div class="hero-coordinates" aria-hidden="true">
           <span>01</span><span>WORK / SIGNAL / TRACE</span><span>Scroll to enter</span>
@@ -373,11 +376,14 @@ function closeScreenshot(): void {
   openScreenshot.value = null
 }
 onMounted(async () => {
-  const [projectResult, activityResult] = await Promise.all([fetchProjects(), fetchActivity()])
-  projects.value = projectResult.projects
-  projectErrors.value = projectResult.errors
-  activity.value = { commits: activityResult.commits, errors: activityResult.errors }
-  projectsLoading.value = false
+  try {
+    const [projectResult, activityResult] = await Promise.all([fetchProjects(), fetchActivity()])
+    projects.value = projectResult.projects
+    projectErrors.value = projectResult.errors
+    activity.value = { commits: activityResult.commits, errors: activityResult.errors }
+  } finally {
+    projectsLoading.value = false
+  }
   const observer = new globalThis.IntersectionObserver(
     (entries) => {
       const visible = entries
