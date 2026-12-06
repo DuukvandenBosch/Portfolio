@@ -118,10 +118,13 @@
       <section id="about" data-section class="channel-section about-channel">
         <div class="section-index"><span>CH. 02</span><span>Profile / context</span></div>
         <div class="profile-grid">
-          <div>
+          <div class="profile-heading">
             <p class="console-kicker">Human logic / machine logic</p>
             <h2>Curious about<br /><em>the whole system</em></h2>
           </div>
+          <figure class="profile-image">
+            <img :src="profileImage" alt="Portrait of Duuk van den Bosch" @error="showProfilePlaceholder" />
+          </figure>
           <div class="profile-copy">
             <p>{{ aboutData.introduction }}</p>
             <p>{{ aboutData.profile }}</p>
@@ -319,6 +322,7 @@ const activeChannel = ref('work')
 const openProject = ref('portfolio-workspace')
 const openEntry = ref(workLogEntries[0]?.id ?? '')
 const openScreenshot = ref<WorkLogScreenshot | null>(null)
+const profileImage = '/images/profile/profile.jpg'
 const projects = ref<Project[]>([])
 const activity = ref<{ commits: GitCommit[]; errors: string[] }>({ commits: [], errors: [] })
 const projectsLoading = ref(true)
@@ -354,6 +358,13 @@ function toggleProject(id: string): void {
 }
 function formatDate(date: string): string {
   return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date))
+}
+
+function showProfilePlaceholder(event: globalThis.Event): void {
+  const image = event.currentTarget
+  if (image instanceof globalThis.HTMLImageElement && !image.src.endsWith('/profile-placeholder.svg')) {
+    image.src = '/images/profile/profile-placeholder.svg'
+  }
 }
 function formatSprint(sprint: string): string {
   return sprint.replace(/-/g, ' / ').toUpperCase()

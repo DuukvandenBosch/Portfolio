@@ -420,9 +420,30 @@ a:focus-visible {
 
 .profile-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 220px) minmax(260px, 360px);
   gap: 60px;
   padding: 90px 0;
+}
+.profile-image {
+  align-self: start;
+  margin: 10px 0 0;
+}
+.profile-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.profile-image figcaption {
+  margin-top: 11px;
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+.profile-heading {
+  min-width: 0;
 }
 .profile-grid h2,
 .stack-heading h2,
@@ -855,6 +876,10 @@ a:focus-visible {
     grid-template-columns: 1fr;
     gap: 35px;
     padding: 65px 0 45px;
+  }
+  .profile-image {
+    max-width: 220px;
+    margin-top: 0;
   }
   .contact-heading h2 {
     max-width: calc(100vw - 40px);
