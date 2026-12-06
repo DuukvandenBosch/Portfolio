@@ -2,7 +2,7 @@ import { fetchGithubCommits } from './githubActivity'
 import { fetchGitlabCommits } from './gitlabActivity'
 import type { GitCommit } from '../types/journal'
 
-const cacheKey = 'duuk-portfolio-activity-v1'
+const cacheKey = 'duuk-portfolio-activity-v2'
 const cacheDuration = 1000 * 60 * 10
 
 function readCache(): GitCommit[] | null {
