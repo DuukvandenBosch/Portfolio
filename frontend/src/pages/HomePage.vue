@@ -22,7 +22,7 @@
     <div class="console-content">
       <header class="topline">
         <span>Software engineer / portfolio system</span
-        ><span class="topline__right"><span class="signal-live">Live</span> Public data, private thinking</span>
+        ><span class="topline__right">Public data, private thinking</span>
       </header>
 
       <section id="home" data-section class="signal-hero">
