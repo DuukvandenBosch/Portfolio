@@ -159,20 +159,19 @@ export const portfolioWorkLogEntries: WorkLogEntry[] = [
       'Experimented with oversized text style, uneven layouts and strong contrast.',
       'Designed a continuous one-page website for the main portfolio content.',
       'Looked at how projects, personal information and development activity should fit into the new design.',
-      'Prepared building instructions for Codex using the design as a reference.',
     ],
     problemsSolved: [
       'Moved away from a usual multi-page developer portfolio toward a more unique and connected design experience.',
       'Created a stronger design direction that could showcase software projects without looking like a generic frontend template.',
     ],
-    technologies: ['Vue 3', 'TypeScript', 'Figma Make', 'Tailwind CSS', 'Codex'],
+    technologies: ['Vue 3', 'TypeScript', 'Figma Make', 'Tailwind CSS'],
     context:
       'The existing portfolio needed a stronger unique look. I wanted it to show my interests as a software engineer while showing projects and development activity in a more memorable way.',
     goal: 'Make a unique one-page portfolio that combines a strong unique look with useful project and building information.',
     approach:
       'I explored different design references and combined futuristic screen elements with brutalist text style and editorial layout. The design direction used a dark foundation, off-white text and an acid-lime accent colour.',
     implementation:
-      'I explored the design in Figma Make and prepared instructions for Codex to change the design into the existing Vue application. The planned structure connected the introduction, about information, projects, skills, building journal and contact information in one continuous scrolling experience.',
+      'I explored the design in Figma Make and prepared to change the design into the existing Vue application. The planned structure connected the introduction, about information, projects, skills, building journal and contact information in one continuous scrolling experience.',
     challenges: [
       'The design needed to be in its design bold without reducing readability.',
       'The one-page structure needed to accommodate more detailed project and journal content.',
@@ -202,41 +201,40 @@ export const portfolioWorkLogEntries: WorkLogEntry[] = [
     date: '2026-11-10',
     title: 'Making a new portfolio design with Impeccable',
     summary:
-      'Introduced Impeccable into the Codex workflow to explore a more bold and professionally art-directed portfolio design for a software engineer.',
+      'Introduced Impeccable into the workflow to explore a more bold and professionally art-directed portfolio design for a software engineer.',
     project: 'Portfolio Workspace',
     relatedSprint: 'portfolio-workspace-sprint-03',
     tasks: [
-      'Installed the Impeccable plugin in Codex.',
+      'Installed the Impeccable plugin.',
       'Explored its design-focused commands and capabilities.',
       'Created a detailed design prompt describing my identity and technical interests.',
       'Defined a design style combining futuristic, brutalist and editorial influences.',
       'Specified the desired one-page structure and responsive behaviour.',
-      'Instructed Codex to preserve the existing Vue and TypeScript architecture.',
     ],
     problemsSolved: [
       'Provided a more organized design workflow instead of relying on generic frontend building instructions.',
       'Created clearer creative and technical requirements for the portfolio redesign.',
     ],
-    technologies: ['Codex', 'Impeccable', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
+    technologies: ['Impeccable', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
     context:
       'After exploring the portfolio design direction, I wanted to improve how AI-supported building changed creative ideas into an actual screen. A design-focused tool could help make the results more intentional and similar.',
     goal: 'Make a unique developer portfolio that shows technical curiosity, creativity and professionalism.',
     approach:
-      'I used Impeccable through Codex and provided a detailed design plan describing the planned unique look, website structure, content and technical limits.',
+      'I used Impeccable and provided a detailed design plan describing the planned unique look, website structure, content and technical limits.',
     implementation:
-      'The design prompt instructed Codex to check the existing repository, work within the current Vue application and make a new one-page website. The design style focused on strong text style, uneven layouts, interactive details and a simple dark colour palette.',
+      'The design prompt instructed Impeccable to check the existing repository, work within the current Vue application and make a new one-page website. The design style focused on strong text style, uneven layouts, interactive details and a simple dark colour palette.',
     challenges: [
       'The design needed to look unique without becoming a generic AI-created portfolio.',
       'The creative direction needed to be changed into useful needs for the existing application.',
       'Design improvements could not come at the expense of existing features or responsiveness.',
     ],
     decisions: [
-      'Use Impeccable as a design-focused part of the Codex workflow.',
+      'Use Impeccable as a design-focused part of the workflow.',
       'Provide a detailed design plan instead of a vague request for a better-looking website.',
       'Keep the existing application stack and content as the foundation for the redesign.',
     ],
     result:
-      'Codex produced a portfolio design that followed the planned design style more closely and provided a stronger foundation for more refinement.',
+      'Impeccable produced a portfolio design that followed the planned design style more closely and provided a stronger foundation for more refinement.',
     learned:
       'AI-supported frontend building can benefit from more deliberate design direction. Clear design rules help produce a more clear result than simply asking for a modern screen.',
     reflection:
@@ -351,6 +349,212 @@ export const portfolioWorkLogEntries: WorkLogEntry[] = [
       'Look into and implement public HvA GitLab repository retrieval.',
       'Make a separate setup for private school projects.',
       'Test duplicate handling, project selection and API error states.',
+    ],
+  },
+  {
+    id: 'portfolio-one-page-implementation',
+    date: '2026-11-18',
+    title: 'Turning the portfolio into a one-page website',
+    summary:
+      'Changed the portfolio from a website with many separate pages into one scrolling page with sections, and made sure old links still work.',
+    project: 'Portfolio Workspace',
+    relatedSprint: 'portfolio-workspace-sprint-03',
+    tasks: [
+      'Removed the separate About, Projects, Activity, Journal, Work Log, Sprint Article and Contact pages.',
+      'Split the home page into smaller section components for the profile, work, skills, journal and contact parts.',
+      'Added a site header that links to the sections on the page.',
+      'Changed the router so old page URLs redirect to the matching section on the home page.',
+      'Added smooth scrolling to a section when a URL contains a hash.',
+      'Removed a large part of the old CSS that was only used by the removed pages.',
+    ],
+    problemsSolved: [
+      'Made the one-page design from my earlier design work an actual part of the application.',
+      'Kept old links working, so a link to /projects or /journal does not end on a broken page.',
+    ],
+    technologies: ['Vue 3', 'TypeScript', 'Vue Router', 'Vite', 'CSS'],
+    context:
+      'In October I designed a one-page version of the portfolio, but the application still had many separate pages from the first version. The design and the code did not match yet.',
+    goal: 'Build the one-page structure in the existing Vue application without breaking the links and data that were already there.',
+    approach:
+      'I kept the existing Vue and TypeScript setup and the data files, and only changed how the content is shown. Each part of the old pages became a section on one page. Instead of deleting the old routes, I turned them into redirects to the right section.',
+    implementation:
+      'The home page now uses section components such as ProfileSection, PortfolioWorkSection, SkillsSection, JournalSection and ContactSection. The router has one real page and redirects old paths like /about and /work-log to anchors like #about and #journal. The scrollBehavior function scrolls to the section and keeps some space for the fixed header. In this change about 2,500 lines were removed, most of them old page code and CSS.',
+    challenges: [
+      'Content from many pages had to fit in one page without making it too long.',
+      'Old links from earlier versions of the site needed to keep working.',
+      'The fixed header could cover the top of a section after scrolling to it.',
+    ],
+    decisions: [
+      'Redirect old routes to sections instead of removing them.',
+      'Keep the content in the existing TypeScript data files and only change the display.',
+      'Use smaller section components so the home page stays readable.',
+    ],
+    result:
+      'The portfolio became one scrolling page with sections, and the old URLs now lead to the right part of that page.',
+    learned:
+      'Removing pages is also a change for visitors who already have links. Redirects are a simple way to change the structure of a site without breaking those links.',
+    reflection:
+      'The first version of the journal section still showed fixed example text instead of the real work log entries. That part needed more work after this change.',
+    nextSteps: [
+      'Show the real work log entries in the journal section.',
+      'Apply the new design style to all sections.',
+      'Test the layout on mobile screens.',
+    ],
+  },
+  {
+    id: 'portfolio-repository-integration-build',
+    date: '2026-11-22',
+    title: 'Building the GitHub and GitLab project list',
+    summary:
+      'Built the planned connection between public GitHub and GitLab repositories and a small list of private school projects, with filtering, duplicate checks and optional manual selection.',
+    project: 'Portfolio Workspace',
+    relatedSprint: 'portfolio-workspace-sprint-03',
+    tasks: [
+      'Added a privateProjects.ts file for school projects that cannot be loaded from the HvA GitLab.',
+      'Added a Private School source type and a private note to the project type.',
+      'Made the repository URL optional, because private projects do not have a public link.',
+      'Filtered out forked, archived and empty GitHub repositories.',
+      'Filtered out GitLab projects that are not public, archived or empty.',
+      'Added duplicate checks based on the project name.',
+      'Added an optional curation list to choose and order public repositories.',
+      'Changed the cache key so old cached project data would not be used.',
+    ],
+    problemsSolved: [
+      'Private school projects can now be shown with a clear label instead of a broken repository link.',
+      'Empty or unfinished repositories no longer show up as projects.',
+      'The same project from GitHub and GitLab is only shown once.',
+    ],
+    technologies: ['Vue 3', 'TypeScript', 'GitHub REST API', 'GitLab API', 'localStorage'],
+    context:
+      'The portfolio already loaded public repositories from GitHub and GitLab since October, but it showed everything it found. Some of my most important work is in private HvA repositories, so it was not visible at all. Earlier I planned a better way to handle this.',
+    goal: 'Show public repositories automatically while still being able to present selected private school projects in an honest way.',
+    approach:
+      'I kept the automatic loading for public repositories and added a separate, hand-written list for private school projects. The two lists are combined in one place. The private projects are always shown first, and a public project with the same name is left out.',
+    implementation:
+      'The fetchProjects function in projects.ts loads GitHub and GitLab at the same time with Promise.allSettled, so one failing source does not stop the other. The public projects are filtered and checked for duplicates by comparing a simplified version of their names. Then the private school projects are added in front. The publicProjectCuration object can be used to only show selected repositories and give them an order. If it is empty, all suitable public repositories are shown. The result is cached in localStorage for 15 minutes.',
+    challenges: [
+      'Private HvA repositories cannot be loaded without a login, and API tokens should not be placed in frontend code.',
+      'Repository names on GitHub and GitLab are not always written the same way, which makes duplicate checks harder.',
+      'Without filters, empty test repositories made the project list look unfinished.',
+    ],
+    decisions: [
+      'Keep private school projects in a small manual list instead of trying to load them from the API.',
+      'Show a Private School Project label and a short note instead of a repository link.',
+      'Make curation optional, so new public repositories can still appear automatically.',
+      'Use Promise.allSettled so the page still works when one platform is unavailable.',
+    ],
+    result:
+      'The project section now combines live public repositories with my private school projects. GenAI Exposed is shown as a private school project with a note that it was made during my studies at the HvA.',
+    learned:
+      'Not all content has to come from an API. Mixing automatic data with a small manual list gave me more control and was more honest than trying to make private projects look public.',
+    reflection:
+      'Checking duplicates by name works for now, but it can go wrong when two different projects have almost the same name. The curation list is also still empty, so I have not really tested that part with real data yet.',
+    nextSteps: [
+      'Fill the curation list with the repositories I want to highlight.',
+      'Add more private school projects when they are ready to show.',
+      'Check how the project list looks when one of the APIs returns an error.',
+    ],
+  },
+  {
+    id: 'portfolio-worklog-teacher-feedback',
+    date: '2026-11-26',
+    title: 'Restructuring the worklog after teacher feedback',
+    summary:
+      'Used feedback from my teacher to split the worklog per project, focus the expanded entries more on the process, and add support for screenshots.',
+    project: 'Portfolio Workspace',
+    relatedSprint: 'portfolio-workspace-sprint-03',
+    tasks: [
+      'Split the work log entries into separate lists for Portfolio Workspace, GenAI Exposed and Japan Activities.',
+      'Kept one combined workLogEntries export so the existing components still work.',
+      'Removed the old currentProjects and sprintArticles data that was no longer shown on the website.',
+      'Renamed the AI Fortune Teller entry IDs and the private project to GenAI Exposed.',
+      'Changed the expanded journal view to show the challenges, how I solved them, what I learned and the result.',
+      'Added an optional screenshot field to the WorkLogEntry type.',
+      'Built a larger screenshot view that opens when a visitor clicks the image and closes with the Escape key.',
+      'Changed the log numbers so the oldest entry is number 01.',
+    ],
+    problemsSolved: [
+      'Made the journal easier to update per project instead of keeping all entries in one long list.',
+      'Made the expanded entries show more of my thinking process instead of mostly lists of tasks.',
+    ],
+    technologies: ['Vue 3', 'TypeScript', 'CSS'],
+    context:
+      'I got feedback from my teacher on the devlogs. The journal file had grown into one long list with all projects mixed together, and it also contained old data for sprint articles and current projects that the one-page website no longer used.',
+    goal: 'Make the worklog easier to maintain and make the entries show my development process more clearly.',
+    approach:
+      'I first changed the data structure, and after that the display. Each project got its own array, and a combined array is still exported for the components. In the display I chose the fields that explain the process best, instead of showing every field.',
+    implementation:
+      'journal.ts now exports portfolioWorkLogEntries, genAiExposedWorkLogEntries and japanActivitiesWorkLogEntries, and combines them in workLogEntries. The expanded view in HomePage.vue shows the summary, challenges, approach and implementation under "How I solved it", what I learned and the result. The new WorkLogScreenshot type has a src, alt text and caption. The larger image is shown with a Vue Teleport, so it is placed above the rest of the page.',
+    challenges: [
+      'Changing the structure of a large data file without losing or breaking entries.',
+      'Choosing which fields to show, because showing all of them would make every entry very long.',
+      'Making the screenshot view work with a keyboard and not only with a mouse.',
+    ],
+    decisions: [
+      'Group entries by project but keep the combined export for compatibility.',
+      'Remove data that is no longer used instead of keeping it "just in case".',
+      'Show challenges, solutions and lessons in the expanded view, because they explain the process best.',
+      'Make screenshots optional so entries without images still look complete.',
+    ],
+    result:
+      'The worklog is now split per project, the old unused data is gone, and the expanded entries focus more on how I worked and what I learned. Entries can also have a screenshot.',
+    learned:
+      'Feedback on content can also lead to changes in code. The way data is structured decides how easy it is to keep writing and updating the content later.',
+    reflection:
+      'Some fields like tasks, decisions and next steps are still saved but not shown in the expanded view anymore. I should decide later if they need a place on the website or if they are only useful for me.',
+    nextSteps: [
+      'Add real screenshots to the entries where they help.',
+      'Rewrite the entries in more natural English.',
+      'Add entries for the Japan Activities project when there is real work to document.',
+    ],
+  },
+  {
+    id: 'portfolio-live-commit-fix',
+    date: '2026-12-06',
+    title: 'Fixing the live commit activity',
+    summary:
+      'Found out why recent GitHub commits were not shown on the portfolio and changed the activity service to get the commits in a different way.',
+    project: 'Portfolio Workspace',
+    relatedSprint: 'portfolio-workspace-sprint-03',
+    tasks: [
+      'Looked into why the commit activity on the home page stayed empty for GitHub.',
+      'Changed the GitHub activity service to use the before and head values of each push event.',
+      'Used the GitHub compare API to get the commits between those two values.',
+      'Used the commit author from the compare result, with the event user as a fallback.',
+      'Showed a short note on the page when an activity source returns an error.',
+      'Made sure the loading state always ends, also when loading fails.',
+      'Changed the activity cache key so old cached data was not used after the fix.',
+    ],
+    problemsSolved: [
+      'Recent GitHub commits are shown again in the live activity part of the portfolio.',
+      'The page no longer stays in a loading state when a request fails.',
+    ],
+    technologies: ['Vue 3', 'TypeScript', 'GitHub REST API', 'localStorage'],
+    context:
+      'The portfolio shows recent commits from GitHub and GitLab as proof of activity. The GitHub part was based on the public events API, but the push events did not give the list of commits that my code expected, so no GitHub commits were shown.',
+    goal: 'Show real recent GitHub commits again and make the page handle errors in a clear way.',
+    approach:
+      'Instead of reading the commits directly from the event, I used the information that was still in the push event: the commit before the push and the commit after it. With these two values I could ask GitHub which commits were added in that push.',
+    implementation:
+      'fetchGithubCommits now filters the push events that have a before and head value. For each of these pushes it calls the compare endpoint (/repos/{repo}/compare/{before}...{head}) and maps the commits to the GitCommit type. All compare requests run with Promise.allSettled, so one failed request does not remove all results. In HomePage.vue the loading code is now inside a try/finally block, and the first activity error is shown as a small status message.',
+    challenges: [
+      'The code did not crash, it just returned an empty list, so the problem was not easy to see at first.',
+      'Every push now needs an extra API request, and GitHub limits the number of requests without a login.',
+    ],
+    decisions: [
+      'Use the compare API instead of depending on the commit list inside the event.',
+      'Keep using the existing 10 minute cache to reduce the number of requests.',
+      'Show errors on the page instead of hiding them, so it is clear when data is missing.',
+    ],
+    result:
+      'The live activity shows recent GitHub commits again, and visitors see a short note when a source cannot be loaded.',
+    learned:
+      'External APIs can change or return less data than expected. An empty result is not always correct, so it helps to show errors and to check the actual response data.',
+    reflection:
+      'The extra compare requests make the GitHub part slower and use more of the request limit. If I push often, this could become a problem, so I should watch it.',
+    nextSteps: [
+      'Check how many API requests the activity part makes during a normal visit.',
+      'Look at moving the API requests to the backend if the request limit becomes a problem.',
     ],
   },
 ]
@@ -798,13 +1002,174 @@ export const genAiExposedWorkLogEntries: WorkLogEntry[] = [
       'Use the output in the final persona creation steps.',
     ],
   },
+  {
+    id: 'genai-exposed-sprint-review-and-user-testing',
+    date: '2026-11-27',
+    title: 'Reviewing the installation and planning user tests',
+    summary:
+      'Reviewed the GenAI Exposed installation and collected feedback about the visitor experience, while planning user tests to check how people understand and use the AI interaction.',
+    project: 'AI Fortune Teller',
+    relatedSprint: 'genai-exposed-sprint-03',
+    tasks: [
+      'Reviewed feedback from the sprint review.',
+      'Looked at how the physical installation invites visitors to take part.',
+      'Reviewed the setup with a desk, chair, screen, button, poster and partitions.',
+      'Discussed how to give visitors a clear reason to sit down and talk to the AI.',
+      'Reviewed the current LLM integration and its behaviour.',
+      'Identified the need to make the AI more critical instead of accepting every answer or statement.',
+      'Prepared a user test to check the experience with people from the target group.',
+    ],
+    problemsSolved: [
+      'Found that the installation needs a clearer story so visitors understand why they should take part.',
+      'Turned the sprint review feedback into points that can be checked during user testing.',
+    ],
+    technologies: ['Generative AI', 'Large Language Models', 'LLM Prompt Design', 'User Testing'],
+    context:
+      'The AI interaction was mostly working, but a working LLM was not enough to make the full installation successful. Visitors also needed to understand why they should sit down and talk to the AI, and the team needed to test whether the experience communicated its message.',
+    goal: 'Improve the visitor experience and find out whether people from the target group understand the purpose of the installation and the AI interaction.',
+    approach:
+      'I reviewed the sprint review feedback and separated technical improvements from improvements to the visitor experience. I focused on making the AI more critical and on preparing a user test that checks how visitors understand and respond to the installation.',
+    implementation:
+      'The LLM was already integrated and mostly working. The next work was to improve its responses and test the experience with the target group. The user test was planned around the installation, the conversation with the AI, and what visitors understand from the result.',
+    challenges: [
+      'A working conversation does not automatically make the purpose of the installation clear.',
+      'The AI needs to respond in a more critical way instead of simply agreeing with the visitor.',
+      'The user test needs to check both the interaction and the message visitors take away from it.',
+    ],
+    decisions: [
+      'Use the sprint review feedback to guide the next improvements.',
+      'Focus user testing on the target group instead of only testing the application within the development team.',
+      'Test whether the installation gives visitors a clear reason to sit down and start a conversation.',
+    ],
+    result:
+      'The sprint review gave the team clear points to improve, and a user test was prepared to check the installation and the AI interaction with the target group.',
+    learned:
+      'A working technical solution is only one part of an interactive installation. The reason to take part and the message visitors understand are just as important.',
+    reflection:
+      'The feedback still needs to be checked with real visitors. Their responses will show whether the changes make the experience clearer and whether the AI behaves critically enough.',
+    nextSteps: [
+      'Run the user test with people from the target group.',
+      'Use the test results to improve the installation and conversation.',
+      'Improve the LLM prompt so the AI responds more critically.',
+      'Check whether visitors understand the message about AI assumptions and profiling.',
+    ],
+  },
+
 ]
 
-/**
- * No Japan Activities work-log entries were present in the supplied journal.
- * Add real entries here as the project progresses.
- */
-export const japanActivitiesWorkLogEntries: WorkLogEntry[] = []
+/** Work log entries for the Japan Activities travel website. */
+export const japanActivitiesWorkLogEntries: WorkLogEntry[] = [
+  {
+    id: 'japan-activities-website-planning',
+    date: '2026-12-10',
+    title: 'Planning the Japan Activities website',
+    summary:
+      'Defined the purpose and main features of a personal travel website for saving, discovering and planning activities in Japan and other countries.',
+    project: 'Japan Activities',
+    tasks: [
+      'Explored different apps for saving places and activities while travelling.',
+      'Defined the website as a personal bucket list and travel planning tool.',
+      'Planned a map where saved places can be viewed and explored.',
+      'Defined categories for places, activities, food, shopping, nature and events.',
+      'Planned accounts, personal lists and public collections.',
+      'Explored features for trip planning, visited places, reviews and budgets.',
+      'Chose Vue 3 and TypeScript for the frontend.',
+      'Planned a Spring Boot API and PostgreSQL database for the backend.',
+    ],
+    problemsSolved: [
+      'Created one clear place to save and organize travel ideas instead of spreading them across different apps and lists.',
+      'Defined the difference between saving an activity, planning a visit and marking a place as visited.',
+    ],
+    technologies: ['Vue 3', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'REST API'],
+    context:
+      'I will spend several months in Japan for my minor and want to explore the country outside my study schedule. I also want to keep using the same tool when travelling to other countries. Normal map apps are useful for finding places, but I wanted a more personal way to save ideas and turn them into plans.',
+    goal: 'Create a website where users can discover, save, organize and plan places and activities for their trips.',
+    approach:
+      'I started by defining the main purpose of the website and the features that support it. The bucket list is the main part of the idea. A map helps users see where saved places are, while planning features help turn saved ideas into a trip. I also wanted the project to use a real backend and database instead of relying on hardcoded example data.',
+    implementation:
+      'The planned frontend uses Vue 3 and TypeScript. A Spring Boot backend will provide the API, with PostgreSQL used to store the application data. The plan includes accounts, saved activities, map views, trip planning, events, budgets and reviews. The application should also use external place data where useful and store its own user data.',
+    challenges: [
+      'The website needs to support both quick activity saving and more detailed trip planning.',
+      'The amount of planned features could make the project too large if the main purpose is not kept clear.',
+      'External place information and user-created data need to work together without becoming one hardcoded list.',
+    ],
+    decisions: [
+      'Make the personal bucket list the main feature of the website.',
+      'Use a map as an important way to explore saved places.',
+      'Support both Japan and other countries instead of building a Japan-only website.',
+      'Use Vue 3, TypeScript, Spring Boot and PostgreSQL for a full-stack application.',
+      'Keep the application based on normal application logic and data, without making AI a required part of it.',
+    ],
+    result:
+      'The project has a clearer purpose, feature list and technical direction. This provides a starting point for building the application in smaller steps.',
+    learned:
+      'It is important to define the main purpose of an application before adding many features. A bucket list, map and trip planner can support each other, but they should still have clear roles.',
+    reflection:
+      'The idea contains many possible features, so the first version should focus on the main bucket list and saving places. More advanced planning and community features can be added after the basic structure works.',
+    nextSteps: [
+      'Check the existing project structure and current implementation.',
+      'Define the first version of the database and API.',
+      'Build the basic way to save, edit and view activities.',
+      'Add the map and connect it to saved places.',
+      'Keep the worklog updated with features that are actually completed.',
+    ],
+  },
+  {
+    id: 'japan-activities-discovery-prototype',
+    date: '2026-12-10',
+    title: 'Building a first map and trip planner prototype',
+    summary:
+      'Built a first working prototype to try out the main ideas: searching and filtering activities, showing them on a map, saving favourites and planning a trip per day.',
+    project: 'Japan Activities',
+    tasks: [
+      'Set up a small Vite and TypeScript project for the prototype.',
+      'Defined an Activity type with a category, region, location, price, duration, seasons and tags.',
+      'Added 140 example activities across Japan, split into an east and a west data file.',
+      'Added a check that skips activities with missing fields or a location outside Japan.',
+      'Built search and filters for category, region, price, season, duration and type of visitor.',
+      'Showed the activities on a Leaflet map with grouped markers.',
+      'Added favourites and a trip planner where activities are placed on a day.',
+      'Drew the trip route on the map and made it possible to share a trip with a link.',
+      'Added a "near me" option and a light and dark theme.',
+      'Wrote unit tests for the data check and the filter logic.',
+    ],
+    problemsSolved: [
+      'Turned the feature ideas from the planning into something I can click through and test.',
+      'Made sure one wrong activity in the data does not break the whole page.',
+    ],
+    technologies: ['TypeScript', 'Vite', 'Leaflet', 'Vitest', 'localStorage'],
+    context:
+      'After planning the features and the full-stack setup, I wanted to see how the main ideas would work in practice. Most important were the map, filtering and planning, because they decide how useful the bucket list will be.',
+    goal: 'Build a small working version to test the main features before starting the real application with a backend and database.',
+    approach:
+      'I build the prototype in one session. I kept it small on purpose: plain TypeScript without a framework, example data in JSON files and the browser storage for saved data. This made it possible to focus on how the features work together instead of on the setup.',
+    implementation:
+      'The data is loaded from two JSON files and checked by isValidActivity before it is used. The filters and search are in a separate filters.ts file, where search also ignores accents, so "Kyoto" and "Kyōto" both match. A small Store class keeps the state and saves favourites and the trip in localStorage. map.ts uses Leaflet with marker clustering and draws a line between the stops of a trip. A trip can be copied as text or shared as a link with the trip in the URL. There are 17 unit tests for the data check and the filters, and they all pass.',
+    challenges: [
+      'The prototype uses hardcoded example data, while the real application should not depend on it.',
+      'Saved favourites and trips only exist in one browser, because there are no accounts or database yet.',
+      'Many activities are close to each other in big cities, so the map needs grouped markers to stay readable.',
+    ],
+    decisions: [
+      'Build a quick prototype first to test the ideas before building the full-stack version.',
+      'Use Leaflet for the map, because it is free and works without an API key.',
+      'Check the activity data when it is loaded, so wrong data is skipped instead of crashing the page.',
+      'Keep the filter logic separate from the display so it can be tested.',
+    ],
+    result:
+      'There is now a working prototype where I can search and filter activities, see them on a map, save favourites and plan a simple trip. It is a test version and not the final architecture.',
+    learned:
+      'A quick prototype helps to see which features are useful before spending time on the backend. I still need to check the code and decide what to keep for the real version.',
+    reflection:
+      'The prototype does not match the planned architecture yet. It has no Vue, no Spring Boot backend, no PostgreSQL database and no accounts. The example activity data also still needs to be checked, because it was not written by me. I should treat this version as a way to test ideas and not as the start of the final code.',
+    nextSteps: [
+      'Decide which parts of the prototype to keep, such as the filter logic and the Activity type.',
+      'Design the database tables for users, saved activities and trips.',
+      'Start the Spring Boot API and the Vue frontend.',
+      'Replace the hardcoded example data with data from my own database and an external place API.',
+    ],
+  },
+]
 
 /** Combined list for existing journal components. */
 export const workLogEntries: WorkLogEntry[] = [
